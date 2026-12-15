@@ -14,15 +14,15 @@ Everything runs in your browser with GitHub Codespaces and deploys to Streamlit 
 
 *Students: complete this section after deploying your app (see Section 7 of `LAB.md`). Answer the three questions in your own words (1–2 lines each) without using AI tools.*
 
-- **Live app:** *(paste your `https://...streamlit.app` link here)*
+- Live app:  https://snapinventory-jnc8bg2skjfgyzm3o5uk8g.streamlit.app/
 
 ### Confidence threshold experiment
 
 1. **Using the `Office equipment` sample photo, choose two confidence settings that produce different inventory results. What settings did you choose, and how did the detected objects and their counts change?**
-   *Write your 1–2 line answer here.*
+   I chose confidence settings of 0.35 and 0.45. At 0.35, the app detected 10 objects across 5 categories (TV, chair, potted plant, keyboard, and book). At 0.45, it detected only 1 object (TV), showing that a higher threshold filters out more detections.
 
 2. **Which function you implemented controls this behaviour, and how does it decide which detections to keep?**
-   *Write your 1–2 line answer here.*
+   The filter_predictions(predictions, threshold) controls this behaviour. It compares each detected object's confidence score with the minimum confidence setting and keeps only detections whose scores meet or exceed the threshold.
 
 3. **In a real warehouse, store, or lab inventory system, what practical problem could happen if this threshold were set too low or too high?**
-   *Write your 1–2 line answer here.*
+   If the threshold is too low, incorrect objects may be counted, resulting in inaccurate inventory. If it is too high, actual objects may be missed, causing inventory shortages in the records.
